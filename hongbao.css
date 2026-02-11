@@ -1,0 +1,382 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 微信聊天容器 */
+.wechat-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    margin: 0 auto;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 微信聊天头部 */
+.wechat-header {
+    height: 50px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    position: relative;
+}
+
+.back-btn {
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+}
+
+.chat-title {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.more-btn {
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* 聊天内容区域 */
+.chat-content {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f0f0f0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0f0f0"/><path d="M0 0L100 100M100 0L0 100" stroke="%23e0e0e0" stroke-width="1" fill="none"/></svg>');
+}
+
+/* 系统消息 */
+.system-message {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin: 10px 0;
+}
+
+/* 消息样式 */
+.message {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.my-message {
+    justify-content: flex-end;
+}
+
+.your-message {
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 18px;
+    line-height: 1.4;
+}
+
+.my-message .message-content {
+    background-color: #07c160;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.your-message .message-content {
+    background-color: #fff;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+/* 红包样式 */
+.hongbao {
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hongbao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hongbao::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.hongbao-icon {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+.hongbao-text {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.hongbao-arrow {
+    font-size: 12px;
+    margin-left: 5px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+/* 消息输入区域 */
+.wechat-input {
+    height: 60px;
+    background-color: #f8f8f8;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.input-box {
+    flex: 1;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 0 15px;
+    margin-right: 10px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.send-btn {
+    width: 60px;
+    height: 40px;
+    background-color: #07c160;
+    color: #fff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.send-btn:hover {
+    background-color: #05ae56;
+}
+
+/* 红包打开后的内容 */
+.hongbao-open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.hongbao-open.show {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.open-content {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: zoomIn 0.5s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.birthday-title {
+    color: #e91e63;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 小狗容器 */
+.dog-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* 照片容器 */
+.photo-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.dongdong-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid #e91e63;
+}
+
+/* 祝福语 */
+.birthday-wish {
+    color: #333;
+    font-size: 16px;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* 关闭按钮 */
+.close-btn {
+    margin-top: 20px;
+    padding: 10px 30px;
+    background-color: #e91e63;
+    color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #c2185b;
+    transform: translateY(-2px);
+}
+
+/* 爱心动画 */
+.heart {
+    position: absolute;
+    color: #e91e63;
+    font-size: 20px;
+    animation: floatUp 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .wechat-container {
+        max-width: 100%;
+    }
+    
+    .open-content {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .birthday-title {
+        font-size: 20px;
+    }
+    
+    .dongdong-photo {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 红包打开动画 */
+.hongbao-open-animation {
+    animation: openHongbao 0.6s ease forwards;
+}
+
+@keyframes openHongbao {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

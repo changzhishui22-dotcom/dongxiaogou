@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>微信红包 - 生日快乐</title>
+    <link rel="stylesheet" href="hongbao.css">
+</head>
+<body>
+    <!-- 微信聊天界面 -->
+    <div class="wechat-container">
+        <!-- 聊天头部 -->
+        <div class="wechat-header">
+            <div class="back-btn">←</div>
+            <div class="chat-title">东东</div>
+            <div class="more-btn">...</div>
+        </div>
+        
+        <!-- 聊天内容区域 -->
+        <div class="chat-content">
+            <!-- 系统消息 -->
+            <div class="system-message">今天 12:00</div>
+            
+            <!-- 我的消息 -->
+            <div class="message my-message">
+                <div class="message-content">
+                    东东，看我给你准备了什么！
+                </div>
+            </div>
+            
+            <!-- 红包消息 -->
+            <div class="message your-message">
+                <div class="hongbao" id="hongbao">
+                    <div class="hongbao-icon">🧧</div>
+                    <div class="hongbao-text">恭喜发财</div>
+                    <div class="hongbao-arrow">▼</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 消息输入区域 -->
+        <div class="wechat-input">
+            <div class="input-box">
+                <input type="text" placeholder="输入消息...">
+            </div>
+            <div class="send-btn">发送</div>
+        </div>
+    </div>
+    
+    <!-- 红包打开后的内容 -->
+    <div class="hongbao-open" id="hongbaoOpen">
+        <div class="open-content">
+            <h2 class="birthday-title">生日快乐，东东！</h2>
+            
+            <!-- 线条小狗 -->
+            <div class="dog-container">
+                <canvas id="dogCanvas" width="200" height="200"></canvas>
+            </div>
+            
+            <!-- 照片区域 -->
+            <div class="photo-container">
+                <img src="dongdong.jpg" alt="东东" class="dongdong-photo">
+            </div>
+            
+            <!-- 祝福语 -->
+            <p class="birthday-wish">愿你每一天都像今天一样开心快乐！</p>
+            <p class="birthday-wish">爱你的人</p>
+        </div>
+        
+        <!-- 关闭按钮 -->
+        <div class="close-btn" id="closeBtn">关闭</div>
+    </div>
+    
+    <script src="hongbao.js"></script>
+</body>
+</html>
